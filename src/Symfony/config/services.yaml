@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+
+  # Storage implementations.
+  Hugronaphor\CircuitBreaker\Storage\InMemoryStorage: ~
+
+  Hugronaphor\CircuitBreaker\Bridge\Doctrine\DoctrineCircuitBreakerStorage: ~
+
+  # Factory for creating circuit breakers.
+  Hugronaphor\CircuitBreaker\CircuitBreakerFactory:
+    arguments:
+      $storage: '@Hugronaphor\CircuitBreaker\Storage\CircuitBreakerStorageInterface'
+      # These values will be overridden by the extension based on config.
+      $defaultFailureThreshold: 3
+      $defaultRecoveryTimeoutSeconds: 60

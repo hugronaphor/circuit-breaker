@@ -1,0 +1,19 @@
+parameters:
+    level: 6
+    paths:
+        - src
+        - tests
+    ignoreErrors:
+        # Symfony TreeBuilder has complex generics that PHPStan struggles with.
+        -
+            message: '#generic class Symfony\\Component\\Config\\Definition\\Builder\\TreeBuilder#'
+            path: src/Symfony/DependencyInjection/Configuration.php
+            reportUnmatched: false
+        -
+            message: '#Call to an undefined method Symfony\\Component\\Config\\Definition\\Builder\\NodeDefinition#'
+            path: src/Symfony/DependencyInjection/Configuration.php
+            reportUnmatched: false
+        -
+            message: '#return type with generic class Symfony\\Component\\Config\\Definition\\Builder\\TreeBuilder does not specify its types#'
+            path: src/Symfony/DependencyInjection/Configuration.php
+            reportUnmatched: false
